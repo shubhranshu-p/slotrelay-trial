@@ -1,0 +1,52 @@
+# Open this file in IntelliJ IDEA Ultimate, or in VS Code with the "REST Client" extension,
+# and click the run button next to a request. Go from top to bottom.
+# After registering, paste the token you get back into the matching line below.
+@asha = PASTE_ASHAS_TOKEN
+@ravi = PASTE_RAVIS_TOKEN
+# Use tomorrow's date, in the form YYYY-MM-DD.
+@date = 2026-12-27
+
+### 1. Register Asha
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"name": "Asha", "email": "asha@example.com", "password": "password123"}
+
+### 2. Register Ravi
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"name": "Ravi", "email": "ravi@example.com", "password": "password123"}
+
+### 3. See which slots are free
+GET http://localhost:8080/api/courts/1/slots?date={{date}}
+Authorization: Bearer {{asha}}
+
+### 4. Asha books slot 1 (201 Created)
+POST http://localhost:8080/api/bookings
+Authorization: Bearer {{asha}}
+Content-Type: application/json
+
+{"slotId": 1}
+
+### 5. Ravi tries the same slot (409 Conflict)
+POST http://localhost:8080/api/bookings
+Authorization: Bearer {{ravi}}
+Content-Type: application/json
+
+{"slotId": 1}
+
+### 6. Ravi joins the waitlist (position 1)
+POST http://localhost:8080/api/waitlist
+Authorization: Bearer {{ravi}}
+Content-Type: application/json
+
+{"slotId": 1}
+
+### 7. Asha cancels. Use the booking id from step 4
+DELETE http://localhost:8080/api/bookings/1
+Authorization: Bearer {{asha}}
+
+### 8. Ravi now has the booking, without doing anything
+GET http://localhost:8080/api/bookings
+Authorization: Bearer {{ravi}}
