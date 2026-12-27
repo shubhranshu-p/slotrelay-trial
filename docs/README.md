@@ -20,6 +20,7 @@ Keep these open:
 - [MySQL from zero](mysql-basics.md), for day 1
 - [When you are stuck](when-you-are-stuck.md), for error messages and what to do if you fall behind
 - [Interview answers](interview.md), for day 7 and after
+- [77 interview questions with answers](interview-questions.md), for practice after day 7
 - [All videos](videos.md), in one list
 
 ## How to work each day
