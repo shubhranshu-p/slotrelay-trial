@@ -6,7 +6,7 @@ Built with Java 17, Spring Boot, Spring Security, MySQL and JUnit 5.
 
 ## Learn it by building it
 
-New to Spring Boot? Start with **[the one week guide](docs/README.md)**. It needs only Java, and it has videos, daily steps, checks, help for common errors and interview answers.
+New to Spring Boot? Start with **[the one week guide](docs/README.md)**. It needs only Java, and it has videos, daily steps, checks, help for common errors, interview answers and [77 practice interview questions](docs/interview-questions.md).
 
 ## How the resume points map to the code
 

@@ -27,7 +27,7 @@
 
 The page lets you show the project in a browser. It is plain HTML, CSS and JavaScript, so your tech stack stays the same.
 
-1. Copy the `src/main/resources/static` folder from the reference. If it is not there yet, the page is still waiting in [pull request 1](https://github.com/shubhranshu-p/slotrelay-trial/pull/1).
+1. Copy the `src/main/resources/static` folder from the reference.
 2. In `SecurityConfig`, allow the four page addresses, or you will get a 401 instead of the page. Put this next to the other `permitAll` line:
 
 ```java

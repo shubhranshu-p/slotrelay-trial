@@ -20,6 +20,9 @@ If you have only one evening, prepare questions 1 to 10, 21, 28, 35, 41, 49 and 
 **Counter: What was the hardest part?**
 "Understanding that `@Transactional` alone does not stop a double booking. Two transactions can both read the slot as free. I needed a lock on the slot row."
 
+**Counter: Does it have a web page?**
+"Yes, a small one in plain HTML, CSS and JavaScript. It only sends requests with the token and shows the answers. All the rules and the locking are in the backend." (Say this only if you added the optional page on day 7.)
+
 ### 2. What happens when a user sends a booking request?
 
 1. The request `POST /api/bookings` arrives with a token.
