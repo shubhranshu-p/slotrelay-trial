@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SlotRelay</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='5' fill='%23c9e02b'/></svg>">
+    <link rel="stylesheet" href="style.css">
+    <!-- defer: run the script only after the whole page has been read. -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>SlotRelay</h1>
+    <!-- "hidden" elements are not shown. app.js shows and hides them. -->
+    <div id="account" hidden>
+        <span id="who"></span>
+        <button id="logout">Log out</button>
+    </div>
+</header>
+
+<!-- Every success or error text appears here. -->
+<p id="message" role="status"></p>
+
+<!-- Screen 1: before you log in -->
+<main id="login-screen" hidden>
+    <form id="login-form">
+        <h2>Log in</h2>
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="main">Log in</button>
+        <button type="button" class="link" id="show-register">New here? Create an account</button>
+    </form>
+
+    <form id="register-form" hidden>
+        <h2>Create an account</h2>
+        <label>Name <input name="name" maxlength="100" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password (at least 8 characters)
+            <input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+        <button class="main">Create account</button>
+        <button type="button" class="link" id="show-login">Already have an account? Log in</button>
+    </form>
+</main>
+
+<!-- Screen 2: after you log in -->
+<main id="booking-screen" hidden>
+    <section>
+        <h2>Pick a time</h2>
+        <div class="choices">
+            <label>Court <select id="court"></select></label>
+            <label>Day <input id="day" type="date" required></label>
+        </div>
+        <div id="slots"></div>
+        <p id="no-slots" hidden>No slots on this day. Try another day.</p>
+        <button id="add-slots" class="main" hidden>Add slots for this day (admin)</button>
+    </section>
+
+    <aside>
+        <h2>My bookings</h2>
+        <ul id="bookings"></ul>
+        <h2>My waitlist</h2>
+        <ul id="waitlist"></ul>
+    </aside>
+</main>
+
+</body>
+</html>
