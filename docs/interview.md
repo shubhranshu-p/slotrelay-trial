@@ -4,6 +4,8 @@
 
 Practise saying each answer aloud without the page.
 
+Want more? [77 interview questions](interview-questions.md) also covers Java, Spring, MySQL and system design.
+
 ## How does a double booking happen?
 
 Booking is two steps: check that the slot is free, then save the booking. If two requests both check before either saves, both see a free slot and both save. This is a race condition: the result depends on timing.
