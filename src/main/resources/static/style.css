@@ -1,0 +1,81 @@
+/* The colours of a hard court: blue floor, white lines, yellow ball. Change them here. */
+:root {
+    --court: #1d5a96;
+    --court-dark: #123c66;
+    --ball: #dcf04a;
+    --ink: #14202b;
+    --muted: #596673;
+    --line: #cfd6dc;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    background: white;
+    color: var(--ink);
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+h1, h2 { margin: 0; line-height: 1.2; }
+h2 { font-size: 22px; }
+
+/* --- Top bar --- */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 90px;
+    padding: 20px max(16px, 5vw);
+    background: var(--court);
+    color: white;
+    border-bottom: 6px solid var(--ball);
+}
+h1 { font-size: 32px; }
+#account { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#who { overflow-wrap: anywhere; }
+
+/* --- Message line. It keeps its height when empty, so the page does not jump. --- */
+#message { min-height: 24px; margin: 16px max(16px, 5vw); font-weight: 600; color: var(--court-dark); }
+#message.error { color: #b3261e; }
+
+/* --- Forms and buttons --- */
+label { display: grid; gap: 4px; font-weight: 600; }
+input, select, button { min-height: 44px; font: inherit; border-radius: 6px; }
+input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--muted); background: white; color: var(--ink); }
+button { padding: 8px 14px; border: 1px solid var(--court); background: white; color: var(--court-dark); font-weight: 600; cursor: pointer; }
+button:hover:enabled { background: #e4eef8; }
+button.main { background: var(--court); color: white; }
+button.main:hover { background: var(--court-dark); }
+button.link { border: 0; text-decoration: underline; }
+:focus-visible { outline: 3px solid #f08a00; outline-offset: 2px; }
+
+#login-screen { max-width: 420px; margin: 24px auto; padding: 0 16px; }
+#login-screen form { display: grid; gap: 16px; }
+
+/* --- Booking screen: slots on the left, your lists on the right --- */
+#booking-screen { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; padding: 0 max(16px, 5vw) 48px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+
+#slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#slots button { min-height: 76px; text-align: left; font-weight: 400; }
+#slots strong { display: block; font-size: 20px; }
+#slots .free { background: var(--court); color: white; }
+#slots .free:hover { background: var(--court-dark); }
+#slots .taken { border-style: dashed; }
+#slots .waiting { border: 2px solid var(--court); background: #e4eef8; color: var(--ink); }
+#slots .mine { background: var(--ball); border-color: var(--ball); color: var(--ink); }
+#slots .past { background: #eef0f2; border-color: #eef0f2; color: var(--muted); }
+#slots button:disabled { cursor: default; }
+
+ul { list-style: none; margin: 8px 0 32px; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+
+/* --- Phones: one column --- */
+@media (max-width: 760px) {
+    #booking-screen { grid-template-columns: 1fr; }
+    #slots { grid-template-columns: 1fr 1fr; }
+}
