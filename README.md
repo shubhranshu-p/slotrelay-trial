@@ -4,6 +4,10 @@ A court booking and waitlist system. Many people can try to book the same court 
 
 Built with Java 17, Spring Boot, Spring Security, MySQL and JUnit 5.
 
+## Learn it by building it
+
+New to Spring Boot? Start with **[the one week guide](docs/README.md)**. It needs only Java, and it has videos, daily steps, checks, help for common errors and interview answers.
+
 ## How the resume points map to the code
 
 | Resume point | Where to look |
