@@ -41,6 +41,8 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**", "/error").permitAll()
+                        // The web page itself is public. The data it asks for is not.
+                        .requestMatchers("/", "/index.html", "/style.css", "/app.js").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/courts/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 // Reads "Authorization: Bearer <token>" and checks its signature and expiry.

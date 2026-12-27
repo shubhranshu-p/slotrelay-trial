@@ -52,11 +52,18 @@ $env:DB_PASSWORD="your-password"        # Windows PowerShell
 .\mvnw.cmd spring-boot:run      # Windows
 ```
 
-It is ready when you see `Started SlotRelayApplication`. It runs at http://localhost:8080. There is no web page, only an API. On the first start it creates two courts with slots for the next seven days, and an admin user (`admin@slotrelay.test`, password `admin12345`).
+It is ready when you see `Started SlotRelayApplication`. It runs at http://localhost:8080. Open that address in your browser to see the web page. On the first start it creates two courts with slots for the next seven days, and an admin user (`admin@slotrelay.test`, password `admin12345`).
 
 ### 4. Try it
 
-The easiest way is `requests.http`, which walks through the whole story: Asha books, Ravi is refused, Ravi joins the waitlist, Asha cancels, Ravi gets the slot.
+The easiest way is the web page at http://localhost:8080. Play both people yourself, in two tabs:
+
+1. In the first tab, create an account for Asha and book a slot.
+2. In a second tab, create an account for Ravi. Each tab remembers its own login. Asha's slot now says "Join waitlist". Click it.
+3. In Asha's tab, cancel the booking.
+4. Watch Ravi's tab. Within 5 seconds the slot says "Yours".
+
+To see the API without the page, use `requests.http`, which walks through the whole story: Asha books, Ravi is refused, Ravi joins the waitlist, Asha cancels, Ravi gets the slot.
 
 You can also use a Mac, Linux or Git Bash terminal:
 
@@ -128,8 +135,31 @@ request -> SecurityConfig -> controller -> service -> repository -> MySQL
 | `security` | Login tokens and who may call what |
 | `exception` | Turns errors into JSON answers |
 | `config` | Creates the starting data |
+| `static` (in `resources`) | The web page |
 
 A good reading order: `schema.sql`, `Slot`, `SlotRepository`, `BookingService`, `WaitlistService`, `BookingConcurrencyTest`, and the rest after that.
+
+## The web page
+
+The page is only a face for the API. Every rule is still checked in the Java code. It is plain HTML, CSS and JavaScript, with nothing extra to install. Spring Boot serves any file in `src/main/resources/static` by itself.
+
+| File | What it does |
+|---|---|
+| `index.html` | What is on the page: two forms, the slots and your two lists |
+| `style.css` | How it looks. The colours are at the top |
+| `app.js` | What happens when you click |
+
+This is what happens when you click **Book**:
+
+```
+click -> bookSlot() -> callApi() -> POST /api/bookings -> BookingController -> BookingService
+                                                                                    |
+page is drawn again <- refresh() <- message is shown <- 201 (booked) or 409 (taken) <
+```
+
+In `app.js`, start with `callApi`. It adds the token to every request, and it turns an error from the backend into a message you can read. The rest of the file uses it.
+
+The first start creates slots for seven days. For later days, log in as the admin, pick a day and click **Add slots for this day**.
 
 ## The main idea: no double bookings
 

@@ -112,6 +112,13 @@ class ApiFlowTest extends IntegrationTest {
     }
 
     @Test
+    void theWebPageOpensWithoutLoggingIn() throws Exception {
+        for (String path : new String[] {"/", "/index.html", "/style.css", "/app.js"}) {
+            mvc.perform(get(path)).andExpect(status().isOk());
+        }
+    }
+
+    @Test
     void loginAndRegistrationRules() throws Exception {
         register("asha@example.com");
         String right = "{\"email\": \"asha@example.com\", \"password\": \"password123\"}";
