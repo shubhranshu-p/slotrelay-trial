@@ -25,6 +25,8 @@
 | `required a bean of type ... that could not be found` | Spring does not know the class | Add `@Service` or `@Component`, or check that the class is inside `com.slotrelay` |
 | `LazyInitializationException` | You read a linked object after the transaction ended | Load it with `join fetch`, as `BookingRepository` does |
 | 401 on every request | The token is missing, wrong or older than 60 minutes | Log in again. The header is `Authorization: Bearer <token>`, with one space |
+| 401 on the Swagger page itself | Spring Security blocks the page | Add the `/swagger-ui` and `/v3/api-docs` line to `SecurityConfig`, above `anyRequest()` |
+| 401 inside the Swagger page | You have not given it the token | Press **Authorize** and paste the token without the word `Bearer` |
 | 403 | You are logged in, but not as an admin | Log in as the admin to add courts or slots |
 | 400 | The JSON is wrong or a field is missing | Read `detail` in the answer. Check quotes and commas |
 | 404 on your own address | The path does not match | Compare it with `@RequestMapping` and `@GetMapping` |

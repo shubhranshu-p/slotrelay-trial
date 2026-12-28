@@ -46,6 +46,13 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- The Swagger page at /swagger-ui.html. This version is built for Spring Boot 3.5 -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.10.1</version>
+        </dependency>
+
         <!-- JUnit 5, AssertJ and MockMvc -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

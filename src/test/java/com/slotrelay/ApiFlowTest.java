@@ -119,6 +119,13 @@ class ApiFlowTest extends IntegrationTest {
     }
 
     @Test
+    void swaggerOpensWithoutLoggingIn() throws Exception {
+        mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isOk());
+        mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.paths['/api/bookings']").exists());
+    }
+
+    @Test
     void loginAndRegistrationRules() throws Exception {
         register("asha@example.com");
         String right = "{\"email\": \"asha@example.com\", \"password\": \"password123\"}";

@@ -59,7 +59,7 @@ gate.countDown();              // open the gate: all go together
 ./mvnw test
 ```
 
-- [ ] 9 tests run and none fail (the reference has 10, because one checks its web page)
+- [ ] 9 tests run and none fail (the reference has 11, because one checks its web page and one its Swagger page)
 - [ ] Delete the `@Lock` line in `SlotRepository`: all three concurrency tests fail
 - [ ] Put it back: everything passes again
 

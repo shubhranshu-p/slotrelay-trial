@@ -50,6 +50,8 @@ Open the code behind each resume line and explain it aloud.
 | FIFO waitlist | `WaitlistService.join` and `BookingService.cancel` |
 | Concurrency tests using JUnit 5 | `BookingConcurrencyTest` |
 
+Your skills list also has Swagger/OpenAPI. You add it next, in [After day 7](swagger.md).
+
 ## Before you stop
 
 Close the code and answer these aloud:

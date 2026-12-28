@@ -66,7 +66,7 @@ A Java name like `startTime` matches the column `start_time` automatically.
 ## Build
 
 1. In IntelliJ, create a new Java project called `slotrelay`. Choose Maven, JDK 17 and the group `com.slotrelay`. Tick "Create Git repository", then add a `.gitignore` file that contains `target/`, `.idea/` and `.env`.
-2. Copy `pom.xml`, `mvnw`, `mvnw.cmd` and the `.mvn` folder from the reference. Then delete the `oauth2-resource-server` dependency from your `pom.xml`. It locks every address as soon as it is there, so it comes back on day 3.
+2. Copy `pom.xml`, `mvnw`, `mvnw.cmd` and the `.mvn` folder from the reference. Then delete two dependencies from your `pom.xml`. `spring-boot-starter-oauth2-resource-server` locks every address as soon as it is there, so it comes back on day 3. `springdoc-openapi-starter-webmvc-ui` makes the Swagger page, so it comes back after day 7.
 3. Copy `application.properties` into `src/main/resources`. Change the database name in the URL from `slotrelay` to `my_slotrelay`, so your data stays apart from the reference's.
 4. Write `schema.sql` in the same folder, one table at a time. Say what each column is for as you type it.
 5. Write `SlotRelayApplication`, the class with `main` that starts everything.

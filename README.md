@@ -16,6 +16,7 @@ New to Spring Boot? Start with **[the one week guide](docs/README.md)**. It need
 | Secured using JWT | `security/SecurityConfig.java` checks tokens, `security/TokenService.java` creates them |
 | Transactional booking with pessimistic locking | `service/BookingService.java` and `findByIdForUpdate` in `repository/SlotRepository.java` |
 | FIFO waitlist | `service/WaitlistService.java`, and `cancel` in `BookingService.java` |
+| Swagger/OpenAPI, in the skills list | `config/OpenApiConfig.java`, and the page at `/swagger-ui.html` |
 | Concurrency tests with JUnit 5 | `src/test/java/com/slotrelay/BookingConcurrencyTest.java` |
 
 ## Run it
@@ -63,9 +64,11 @@ The easiest way is the web page at http://localhost:8080. Play both people yours
 3. In Asha's tab, cancel the booking.
 4. Watch Ravi's tab. Within 5 seconds the slot says "Yours".
 
-To see the API without the page, use `requests.http`, which walks through the whole story: Asha books, Ravi is refused, Ravi joins the waitlist, Asha cancels, Ravi gets the slot.
+To try the API in the browser, open http://localhost:8080/swagger-ui.html. Run `POST /api/auth/register`, copy the token from the answer, press **Authorize** and paste it.
 
-You can also use a Mac, Linux or Git Bash terminal:
+You can also use `requests.http`, which walks through the whole story: Asha books, Ravi is refused, Ravi joins the waitlist, Asha cancels, Ravi gets the slot.
+
+Or use a Mac, Linux or Git Bash terminal:
 
 ```bash
 # Register. The answer contains a token.
@@ -91,6 +94,8 @@ MySQL must be running. The tests use a separate database, `slotrelay_test`, and 
 ```
 
 ## API
+
+The app also shows this list as a Swagger page at http://localhost:8080/swagger-ui.html.
 
 Send `Authorization: Bearer <token>` with everything except register and login. Tokens last 60 minutes.
 
@@ -134,7 +139,7 @@ request -> SecurityConfig -> controller -> service -> repository -> MySQL
 | `dto` | The shape of the JSON that goes in and out |
 | `security` | Login tokens and who may call what |
 | `exception` | Turns errors into JSON answers |
-| `config` | Creates the starting data |
+| `config` | Creates the starting data, and names the API for the Swagger page |
 | `static` (in `resources`) | The web page |
 
 A good reading order: `schema.sql`, `Slot`, `SlotRepository`, `BookingService`, `WaitlistService`, `BookingConcurrencyTest`, and the rest after that.

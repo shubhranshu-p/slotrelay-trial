@@ -14,6 +14,7 @@ This guide is for you if you know Java and nothing else yet. You will learn MySQ
 | [Day 5](day-5.md) | The first person waiting gets a cancelled slot | FIFO queues |
 | [Day 6](day-6.md) | One command proves it all | JUnit 5, threads |
 | [Day 7](day-7.md) | Your project is on GitHub | Explaining your work |
+| [After day 7](swagger.md) | A page shows your whole API | Swagger, OpenAPI |
 
 Keep these open:
 
@@ -36,4 +37,4 @@ Keep these open:
 
 Each day is planned for 4 to 5 hours, including the videos. These times are estimates for a beginner, so do not worry if you are slower. With about 2 hours a day, take two days for each one.
 
-The checks were tried with Java 17 and MySQL 8.0 on Linux, but not on a Mac.
+The checks were tried with Java 17 and MySQL 8.0 on Linux, but not on a Mac. The Swagger page was added later, and its steps were checked against the library's source code but not run.

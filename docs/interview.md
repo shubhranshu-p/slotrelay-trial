@@ -70,6 +70,7 @@ Be ready for one honest limit. Spring Boot's connection pool allows 10 database 
 | Why MySQL? | Bookings need transactions and row locks, and MySQL's InnoDB has both |
 | Why JWT? | The server keeps no login list. Each request proves who is asking |
 | How are passwords stored? | As BCrypt hashes, never as plain text |
+| Why Swagger? | It shows every endpoint on one page, made from the code, so it stays up to date |
 | Can I cancel someone else's booking? | No. The user id comes from the token, and the answer is 404 |
 | What would you improve? | Refresh tokens, a time limit to accept a promoted slot, and email messages |
 
